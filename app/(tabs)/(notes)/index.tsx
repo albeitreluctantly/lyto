@@ -1,9 +1,12 @@
 import { Effect } from "effect";
 import { Stack } from "expo-router";
 import React, { Suspense, use, useMemo } from "react";
-import { Text } from "react-native";
-import { DisplayNotesContext } from "../../../features/notes/display-notes/context";
-import { NotesModule } from "../../../features/notes/module";
+import { DisplayNotesContext } from "@features/notes/display-notes/context";
+import { NotesModule } from "@features/notes/module";
+import { AppView } from "@core/components/view";
+import { AppText } from "@core/components/text";
+import { AppRuntimeClient } from "../../../core/runtime";
+import { useBottomTabBarHeight } from "react-native-bottom-tabs";
 
 /*
 Functionality:
@@ -18,7 +21,7 @@ Functionality:
 export default function NotesScreen() {
   const module = useMemo(
     () =>
-      Effect.runPromise(
+      AppRuntimeClient.runPromise(
         NotesModule.pipe(
           Effect.provideService(
             DisplayNotesContext,
@@ -34,9 +37,18 @@ export default function NotesScreen() {
   );
 
   return (
-    <Suspense fallback={<Text>Loading...</Text>}>
-      <Screen module={module} />
-    </Suspense>
+    <>
+      <Stack.Screen
+        options={{
+          headerShown: false,
+        }}
+      />
+      <AppView expanded safeArea>
+        <Suspense fallback={<AppText>Loading...</AppText>}>
+          <Screen module={module} />
+        </Suspense>
+      </AppView>
+    </>
   );
 }
 
@@ -51,17 +63,21 @@ const Screen = ({
 
   const { addNote, displayNotes } = test;
 
+  const bottomTabBarHeight = useBottomTabBarHeight();
+
   return (
     <>
-      <Stack.Screen
-        options={{
-          title: "Notes",
-          headerShown: true,
-          headerShadowVisible: false,
+      <displayNotes.NoteList />
+      <AppView
+        style={{
+          position: "absolute",
+          right: 0,
+          bottom: bottomTabBarHeight,
+          padding: 16,
         }}
-      />
-      {displayNotes}
-      <addNote.AddNoteButton />
+      >
+        <addNote.AddNoteButton />
+      </AppView>
     </>
   );
 };

@@ -1,22 +1,29 @@
-import { Button } from "react-native";
-import { useAddNote } from "./use-add-note";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { Pressable } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const AddNoteButton = () => {
-  const createNote = useAddNote();
-
+export const AddNoteButton = ({
+  pressHandler,
+}: {
+  pressHandler: () => void;
+}) => {
   return (
-    <Button
-      title="Add Note"
-      onPress={() => {
-        // navigate("/edit");
-        createNote.mutate({
-          id: Math.random().toString(36).substring(7),
-          title: "New Note",
-          content: "This is a new note.",
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        });
-      }}
-    />
+    <Pressable onPress={pressHandler} style={styles.button}>
+      <MaterialIcons name="add" size={24} style={styles.icon} />
+    </Pressable>
   );
 };
+
+const styles = StyleSheet.create((theme) => ({
+  button: {
+    width: 50,
+    height: 50,
+    backgroundColor: theme.colors.surface.accent,
+    borderRadius: 25,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  icon: {
+    color: theme.colors.surface.background,
+  },
+}));

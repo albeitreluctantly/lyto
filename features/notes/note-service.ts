@@ -1,8 +1,10 @@
 import { Effect, Schema } from "effect";
-import { Database } from "../../core/database/database";
+import { Database } from "@core/database/database";
 import { Note } from "./note";
 
 export class NoteService extends Effect.Service<NoteService>()("NoteService", {
+  dependencies: [Database.Default],
+  accessors: true,
   effect: Effect.gen(function* () {
     const db = yield* Database;
 
@@ -41,6 +43,4 @@ export class NoteService extends Effect.Service<NoteService>()("NoteService", {
         }),
     };
   }),
-  dependencies: [Database.Default],
-  accessors: true,
 }) {}

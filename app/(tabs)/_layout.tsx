@@ -8,6 +8,7 @@ import {
 } from "@bottom-tabs/react-navigation";
 
 import { ParamListBase, TabNavigationState } from "@react-navigation/native";
+import { useUnistyles } from "react-native-unistyles";
 
 const BottomTabNavigator = createNativeBottomTabNavigator().Navigator;
 
@@ -19,12 +20,15 @@ const Tabs = withLayoutContext<
 >(BottomTabNavigator);
 
 export default function TabLayout() {
+  const { theme } = useUnistyles();
+
   return (
     <Tabs translucent>
       <Tabs.Screen
         name="(notes)"
         options={{
           title: "Notes",
+          tabBarActiveTintColor: theme.colors.surface.accent,
           tabBarIcon: ({ focused }) => ({
             sfSymbol: focused ? "note.text" : "note",
           }),
@@ -34,6 +38,7 @@ export default function TabLayout() {
         name="settings"
         options={{
           title: "Settings",
+          tabBarActiveTintColor: theme.colors.surface.accent,
           tabBarIcon: ({ focused }) => ({
             sfSymbol: focused ? "gearshape.fill" : "gearshape",
           }),

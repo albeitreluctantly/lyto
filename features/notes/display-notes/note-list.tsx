@@ -1,17 +1,19 @@
-import { LegendList } from "@legendapp/list";
 import { Either } from "effect";
-import { Text } from "react-native";
-import { Divider } from "../../../core/components/divider";
+import { Text, FlatList } from "react-native";
+import { Divider } from "@core/components/divider";
 import { Note } from "../note";
-import { NoteCard } from "./note-card";
+import { NoteCard } from "./components/note-card";
 import { useNoteList } from "./use-note-list";
 
 interface NoteListProps {
+  getNotes: () => Promise<Either.Either<Note[], any>>;
   onPress?: (note: Note) => void;
 }
 
-export const NoteList = ({ onPress }: NoteListProps) => {
-  const { data: notes, isLoading } = useNoteList();
+export const NoteList = ({ onPress, getNotes }: NoteListProps) => {
+  const { data: notes, isLoading } = useNoteList({
+    query: getNotes,
+  });
 
   return (
     <>
@@ -23,20 +25,16 @@ export const NoteList = ({ onPress }: NoteListProps) => {
             <Text>Error loading notes: {error.toString()}</Text>
           ),
           onRight: (notesArray) => (
-            <>
-              <LegendList
-                data={notesArray}
-                renderItem={({ item }) => (
-                  <NoteCard note={item} onPress={onPress} />
-                )}
-                keyExtractor={keyExtractor}
-                ListEmptyComponent={<Text>No notes available</Text>}
-                style={{ width: "100%", flex: 1, backgroundColor: "white" }}
-                contentContainerStyle={{ flexGrow: 1 }}
-                ItemSeparatorComponent={Divider}
-                recycleItems
-              />
-            </>
+            <FlatList
+              data={notesArray}
+              renderItem={({ item }) => (
+                <NoteCard note={item} onPress={onPress} />
+              )}
+              keyExtractor={keyExtractor}
+              ListEmptyComponent={<Text>No notes available</Text>}
+              ItemSeparatorComponent={Divider}
+              style={{ flex: 1 }}
+            />
           ),
         })
       )}

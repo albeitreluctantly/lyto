@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { TextInput } from "react-native";
+import { AppTextInput } from "../../../core/components/text-input";
 
 export default function NoteEditor() {
   const [text, setText] = useState("Hello, *world*!");
 
   return (
-    <TextInput
+    <AppTextInput
       value={text}
       onChangeText={setText}
       multiline
-      style={{ flex: 1, backgroundColor: "white" }}
+      style={{ flex: 1 }}
     />
   );
 }

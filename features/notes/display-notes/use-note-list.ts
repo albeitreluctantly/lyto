@@ -1,10 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { NotesRuntimeClient } from "../runtime";
-import { getNotes } from "./get-notes";
+import { Either } from "effect";
+import { Note } from "../note";
 
-export const useNoteList = () => {
+export const useNoteList = ({
+  query,
+}: {
+  query: () => Promise<Either.Either<Note[], any>>;
+}) => {
   return useQuery({
     queryKey: ["notes"],
-    queryFn: () => NotesRuntimeClient.runPromise(getNotes),
+    queryFn: query,
   });
 };
