@@ -1,9 +1,7 @@
 import { Layer, ManagedRuntime } from "effect";
-import { Database } from "./database/database";
-import { NotesLayer } from "@features/notes/layer";
+import { Database } from "./services/database";
+import { Crypto } from "./services";
 
-const AppLayerLive = Layer.mergeAll(NotesLayer, Database.Default).pipe(
-  Layer.provide(Layer.scope)
-);
+const AppLayerLive = Layer.mergeAll(Database.Default, Crypto.Default);
 
 export const AppRuntimeClient = ManagedRuntime.make(AppLayerLive);

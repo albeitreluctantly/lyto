@@ -4,7 +4,7 @@ import * as SQlite from "expo-sqlite";
 class DatabaseError extends Data.TaggedError("DatabaseError") {}
 
 export class Database extends Effect.Service<Database>()("core/Database", {
-  effect: Effect.gen(function* () {
+  scoped: Effect.gen(function* () {
     const db = yield* Effect.acquireRelease(
       Effect.promise(() => {
         console.log("Opening database...");

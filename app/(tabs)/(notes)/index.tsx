@@ -1,12 +1,9 @@
-import { Effect } from "effect";
-import { Stack } from "expo-router";
-import React, { Suspense, use, useMemo } from "react";
-import { DisplayNotesContext } from "@features/notes/display-notes/context";
-import { NotesModule } from "@features/notes/module";
+import { LoadingView } from "@core/components/loading-view";
 import { AppView } from "@core/components/view";
-import { AppText } from "@core/components/text";
-import { AppRuntimeClient } from "../../../core/runtime";
-import { useBottomTabBarHeight } from "react-native-bottom-tabs";
+import { Host } from "@expo/ui/swift-ui";
+import { Stack } from "expo-router";
+import React, { Suspense, use } from "react";
+import { NotesContext } from "./_layout";
 
 /*
 Functionality:
@@ -19,51 +16,28 @@ Functionality:
 */
 
 export default function NotesScreen() {
-  const module = useMemo(
-    () =>
-      AppRuntimeClient.runPromise(
-        NotesModule.pipe(
-          Effect.provideService(
-            DisplayNotesContext,
-            DisplayNotesContext.of({
-              onNotePress: (note) => {
-                console.log("Note pressed:", note);
-              },
-            })
-          )
-        )
-      ),
-    []
-  );
-
   return (
     <>
       <Stack.Screen
         options={{
           headerShown: false,
+          title: "Notes",
         }}
       />
-      <AppView expanded safeArea>
-        <Suspense fallback={<AppText>Loading...</AppText>}>
-          <Screen module={module} />
-        </Suspense>
-      </AppView>
+      <Suspense fallback={<LoadingView />}>
+        <AppView expanded safeArea>
+          <Screen />
+        </AppView>
+      </Suspense>
     </>
   );
 }
 
-type EffectResult<T> = T extends Effect.Effect<infer R, any, any> ? R : never;
+const Screen = () => {
+  const notesFeature = use(NotesContext);
+  const { addNote, displayNotes } = use(notesFeature);
 
-const Screen = ({
-  module,
-}: {
-  module: Promise<EffectResult<typeof NotesModule>>;
-}) => {
-  const test = use(module);
-
-  const { addNote, displayNotes } = test;
-
-  const bottomTabBarHeight = useBottomTabBarHeight();
+  const bottomTabBarHeight = 80; // expo native tabs don't provide tab bar height yet
 
   return (
     <>

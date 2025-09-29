@@ -1,45 +1,52 @@
-import { Either } from "effect";
-import { Text, FlatList } from "react-native";
 import { Divider } from "@core/components/divider";
+import { Atom, Result, useAtomValue } from "@effect-atom/atom-react";
+import { FlatList, Text } from "react-native";
 import { Note } from "../note";
 import { NoteCard } from "./components/note-card";
-import { useNoteList } from "./use-note-list";
+import type { Effect } from "effect/Effect";
+import type { NotesState } from "../notes-state";
+import { useMemo } from "react";
+import {
+  CircularProgress,
+  ContentUnavailableView,
+  Host,
+} from "@expo/ui/swift-ui";
 
 interface NoteListProps {
-  getNotes: () => Promise<Either.Either<Note[], any>>;
+  state: Effect.Success<typeof NotesState>;
   onPress?: (note: Note) => void;
 }
 
-export const NoteList = ({ onPress, getNotes }: NoteListProps) => {
-  const { data: notes, isLoading } = useNoteList({
-    query: getNotes,
-  });
+export const NoteList = ({ onPress, state }: NoteListProps) => {
+  const atom = useMemo(() => Atom.subscriptionRef(state), [state]);
 
-  return (
-    <>
-      {isLoading ? (
-        <Text>Loading...</Text>
-      ) : (
-        Either.match(notes!, {
-          onLeft: (error) => (
-            <Text>Error loading notes: {error.toString()}</Text>
-          ),
-          onRight: (notesArray) => (
-            <FlatList
-              data={notesArray}
-              renderItem={({ item }) => (
-                <NoteCard note={item} onPress={onPress} />
-              )}
-              keyExtractor={keyExtractor}
-              ListEmptyComponent={<Text>No notes available</Text>}
-              ItemSeparatorComponent={Divider}
-              style={{ flex: 1 }}
+  const notes = useAtomValue(atom);
+
+  return Result.match(notes, {
+    onInitial: () => <Text>Loading...</Text>,
+    onSuccess: (success) => (
+      <FlatList
+        data={success.value}
+        renderItem={({ item }) => <NoteCard note={item} onPress={onPress} />}
+        keyExtractor={keyExtractor}
+        ListEmptyComponent={
+          <Host matchContents style={{ flex: 1 }}>
+            <ContentUnavailableView
+              title="No notes available"
+              description="Create a new note to get started."
+              systemImage="note.text"
             />
-          ),
-        })
-      )}
-    </>
-  );
+          </Host>
+        }
+        ItemSeparatorComponent={Divider}
+        style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1 }}
+      />
+    ),
+    onFailure: (failure) => (
+      <Text>Error loading notes: {failure.cause.toString()}</Text>
+    ),
+  });
 };
 
 const keyExtractor = (item: Note) => item.id;

@@ -1,50 +1,31 @@
-import { withLayoutContext } from "expo-router";
+import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import React from "react";
-
-import {
-  createNativeBottomTabNavigator,
-  NativeBottomTabNavigationEventMap,
-  NativeBottomTabNavigationOptions,
-} from "@bottom-tabs/react-navigation";
-
-import { ParamListBase, TabNavigationState } from "@react-navigation/native";
 import { useUnistyles } from "react-native-unistyles";
-
-const BottomTabNavigator = createNativeBottomTabNavigator().Navigator;
-
-const Tabs = withLayoutContext<
-  NativeBottomTabNavigationOptions,
-  typeof BottomTabNavigator,
-  TabNavigationState<ParamListBase>,
-  NativeBottomTabNavigationEventMap
->(BottomTabNavigator);
 
 export default function TabLayout() {
   const { theme } = useUnistyles();
 
+  const selectedColor = theme.colors.surface.accent;
+
   return (
-    <Tabs translucent>
-      <Tabs.Screen
-        name="(notes)"
-        options={{
-          title: "Notes",
-          tabBarActiveTintColor: theme.colors.surface.accent,
-          tabBarIcon: ({ focused }) => ({
-            sfSymbol: focused ? "note.text" : "note",
-          }),
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: "Settings",
-          tabBarActiveTintColor: theme.colors.surface.accent,
-          tabBarIcon: ({ focused }) => ({
-            sfSymbol: focused ? "gearshape.fill" : "gearshape",
-          }),
-        }}
-      />
-    </Tabs>
+    <NativeTabs>
+      <NativeTabs.Trigger name="(notes)">
+        <Label selectedStyle={{ color: selectedColor }}>Notes</Label>
+        <Icon
+          sf={{ default: "note", selected: "note.text" }}
+          drawable="custom_home_drawable"
+          selectedColor={selectedColor}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="settings">
+        <Label selectedStyle={{ color: selectedColor }}>Notes</Label>
+        <Icon
+          sf={{ default: "gearshape", selected: "gearshape.fill" }}
+          drawable="custom_home_drawable"
+          selectedColor={selectedColor}
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
 

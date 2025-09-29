@@ -1,21 +1,6 @@
-import React from "react";
-import { Text as RNText, TextProps as RNTextProps } from "react-native";
-import { StyleSheet, type UnistylesVariants } from "react-native-unistyles";
+import { StyleSheet } from "react-native-unistyles";
 
-export type AppTextProps = RNTextProps &
-  UnistylesVariants<typeof styles> & {
-    style?: RNTextProps["style"];
-  };
-
-export const AppText = ({ variant = "body", style, ...rest }: AppTextProps) => {
-  styles.useVariants({ variant });
-
-  return (
-    <RNText {...rest} style={[styles.textColor, styles.typography, style]} />
-  );
-};
-
-const styles = StyleSheet.create((theme) => ({
+export const textStyles = StyleSheet.create((theme) => ({
   textColor: {
     color: theme.colors.text.primary,
   },

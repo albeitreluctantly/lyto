@@ -1,11 +1,10 @@
 import { Effect, Schema } from "effect";
-import { Database } from "@core/database/database";
+import { Database } from "@core/services/database";
 import { Note } from "./note";
 
 export class NoteService extends Effect.Service<NoteService>()("NoteService", {
-  dependencies: [Database.Default],
   accessors: true,
-  effect: Effect.gen(function* () {
+  scoped: Effect.gen(function* () {
     const db = yield* Database;
 
     return {
@@ -41,6 +40,16 @@ export class NoteService extends Effect.Service<NoteService>()("NoteService", {
           );
           return note;
         }),
+      updateNote: (note: Note) =>
+        Effect.gen(function* () {
+          yield* db.execute(
+            "UPDATE notes SET title = ?, content = ?, updatedAt = ? WHERE id = ?",
+            [note.title, note.content, note.updatedAt.toISOString(), note.id]
+          );
+          return note;
+        }),
+      deleteNote: (id: Note["id"]) =>
+        db.execute("DELETE FROM notes WHERE id = ?", [id]).pipe(Effect.asVoid),
     };
   }),
 }) {}

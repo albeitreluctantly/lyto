@@ -1,8 +1,18 @@
-import { Effect } from "effect";
-import { AddNoteModule } from "./add-note/module";
+import { Effect, Layer } from "effect";
+import { AddNoteModule, AddNoteContext } from "./new-note-button";
 import { DisplayNotesModule } from "./display-notes/module";
 import { EditNoteModule } from "./edit-note/module";
-import { AddNoteContext } from "./add-note/context";
+import { NoteService } from "./note-service";
+import { NotesState } from "./notes-state";
+import { AddNote } from "./add-note";
+import { DeleteNote } from "./delete-note";
+
+const NotesLayer = Layer.mergeAll(
+  NotesState.Default,
+  NoteService.Default,
+  AddNote.Default,
+  DeleteNote.Default
+);
 
 export const NotesModule = Effect.gen(function* () {
   const editNote = yield* EditNoteModule;
@@ -18,6 +28,7 @@ export const NotesModule = Effect.gen(function* () {
           })
         )
       ),
+      editNote: EditNoteModule,
     },
     {
       concurrency: "unbounded",
@@ -25,4 +36,4 @@ export const NotesModule = Effect.gen(function* () {
   );
 
   return modules;
-});
+}).pipe(Effect.provide(NotesLayer));

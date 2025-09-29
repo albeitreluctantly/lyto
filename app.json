@@ -36,7 +36,6 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      "react-native-bottom-tabs",
       "expo-build-properties",
       [
         "expo-build-properties",
@@ -45,10 +44,13 @@
             "useFrameworks": "static"
           }
         }
-      ]
+      ],
+      "expo-font",
+      "expo-sqlite"
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "reactCompiler": true
     }
   }
 }

@@ -1,7 +1,7 @@
-import { Note } from "../../note";
+import { type Note } from "../../note";
 import { Pressable, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import { AppText } from "@core/components/text";
+import { AppText } from "@core/components/text/text";
 
 interface NoteCardProps {
   note: Note;
@@ -20,16 +20,20 @@ export const NoteCard = ({ note, onPress }: NoteCardProps) => {
     });
   };
 
+  const title = !note.isDraft ? note.title : "New Note";
+  const content = !note.isDraft ? note.content : "";
+  const date = !note.isDraft ? note.updatedAt : note.createdAt;
+
   return (
     <Pressable onPress={() => onPress?.(note)}>
       <View style={styles.card}>
         <AppText variant="heading3" numberOfLines={1} style={styles.title}>
-          {note.title}
+          {title}
         </AppText>
         <AppText numberOfLines={2} style={styles.content}>
-          {note.content}
+          {content}
         </AppText>
-        <AppText>{formatDate(note.updatedAt)}</AppText>
+        <AppText>{formatDate(date)}</AppText>
       </View>
     </Pressable>
   );

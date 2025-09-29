@@ -6,7 +6,7 @@ module.exports = function (api) {
         ['react-native-unistyles/plugin', {
             root: 'app'
         }],
-        ['react-native-reanimated/plugin']
+        ['react-native-worklets/plugin']
     ]
   };
 };

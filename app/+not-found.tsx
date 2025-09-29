@@ -1,6 +1,6 @@
 import { Link, Stack } from "expo-router";
 import { StyleSheet, View } from "react-native";
-import { AppText } from "@core/components/text";
+import { AppText } from "@core/components/text/text";
 
 export default function NotFoundScreen() {
   return (
