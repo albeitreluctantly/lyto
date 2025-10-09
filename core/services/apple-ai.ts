@@ -15,11 +15,12 @@ const make = Effect.gen(function* () {
             // Readonly vs mutable issue
             prompt: promptContent as any,
           }),
-        catch: (_) => {
+        catch: (_error) => {
           return new AiError.UnknownError({
             module: "AppleLanguageModel",
             method: "generateText",
-            description: "Failed to generate text",
+            description:
+              _error instanceof Error ? _error.message : String(_error),
           });
         },
       });
