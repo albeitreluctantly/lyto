@@ -8,7 +8,7 @@ export default function TabLayout() {
   const selectedColor = theme.colors.surface.accent;
 
   return (
-    <NativeTabs>
+    <NativeTabs minimizeBehavior="onScrollDown">
       <NativeTabs.Trigger name="(notes)">
         <Label selectedStyle={{ color: selectedColor }}>Notes</Label>
         <Icon
@@ -24,6 +24,9 @@ export default function TabLayout() {
           drawable="custom_home_drawable"
           selectedColor={selectedColor}
         />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="search" role="search">
+        <Label selectedStyle={{ color: selectedColor }}>Search</Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
