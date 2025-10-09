@@ -1,7 +1,8 @@
-import { type Note } from "../../note";
+import { AppText } from "@core/components/text/text";
+import { DateTime } from "effect";
 import { Pressable, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import { AppText } from "@core/components/text/text";
+import { type Note } from "../../note";
 
 interface NoteCardProps {
   note: Note;
@@ -9,9 +10,10 @@ interface NoteCardProps {
 }
 
 export const NoteCard = ({ note, onPress }: NoteCardProps) => {
-  // Format date to display
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString("en-US", {
+  // Format date to display using Effect DateTime API
+  const formatDate = (date: DateTime.Utc) => {
+    // Use Effect's DateTime.format with Intl.DateTimeFormat options
+    return DateTime.format(date, {
       year: "numeric",
       month: "short",
       day: "numeric",

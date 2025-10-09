@@ -1,5 +1,5 @@
-import { Effect, Schema } from "effect";
 import { Database } from "@core/services/database";
+import { Effect, Schema } from "effect";
 import { Note } from "./note";
 
 export class NoteService extends Effect.Service<NoteService>()("NoteService", {
@@ -18,7 +18,7 @@ export class NoteService extends Effect.Service<NoteService>()("NoteService", {
             db.execute(
               "CREATE TABLE IF NOT EXISTS notes (id TEXT PRIMARY KEY, title TEXT, content TEXT, createdAt TEXT, updatedAt TEXT)"
             ),
-            () => db.query("SELECT * FROM notes ORDER BY createdAt DESC")
+            () => notesQuery
           )
         );
 
@@ -34,8 +34,8 @@ export class NoteService extends Effect.Service<NoteService>()("NoteService", {
               note.id,
               note.title,
               note.content,
-              note.createdAt.toISOString(),
-              note.updatedAt.toISOString(),
+              note.createdAt.epochMillis,
+              note.updatedAt.epochMillis,
             ]
           );
           return note;
@@ -44,7 +44,7 @@ export class NoteService extends Effect.Service<NoteService>()("NoteService", {
         Effect.gen(function* () {
           yield* db.execute(
             "UPDATE notes SET title = ?, content = ?, updatedAt = ? WHERE id = ?",
-            [note.title, note.content, note.updatedAt.toISOString(), note.id]
+            [note.title, note.content, note.updatedAt.epochMillis, note.id]
           );
           return note;
         }),

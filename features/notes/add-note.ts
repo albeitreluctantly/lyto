@@ -21,8 +21,8 @@ export class AddNote extends Effect.Service<AddNote>()("CreateDraftNote", {
         id,
         title: noteData.title,
         content: noteData.content,
-        createdAt: now.pipe(DateTime.toDate),
-        updatedAt: now.pipe(DateTime.toDate),
+        createdAt: now,
+        updatedAt: now,
       });
 
       yield* addNote(note);
