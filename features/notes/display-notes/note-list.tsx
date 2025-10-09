@@ -1,16 +1,13 @@
 import { Divider } from "@core/components/divider";
 import { Atom, Result, useAtomValue } from "@effect-atom/atom-react";
-import { FlatList, Text } from "react-native";
-import { Note } from "../note";
-import { NoteCard } from "./components/note-card";
+import { ContentUnavailableView, Host } from "@expo/ui/swift-ui";
 import type { Effect } from "effect/Effect";
-import type { NotesState } from "../notes-state";
 import { useMemo } from "react";
-import {
-  CircularProgress,
-  ContentUnavailableView,
-  Host,
-} from "@expo/ui/swift-ui";
+import { FlatList, Text, View } from "react-native";
+import { Note } from "../note";
+import type { NotesState } from "../notes-state";
+import { NoteCard } from "./components/note-card";
+import { LoadingView } from "core/components/loading-view";
 
 interface NoteListProps {
   state: Effect.Success<typeof NotesState>;
@@ -23,7 +20,7 @@ export const NoteList = ({ onPress, state }: NoteListProps) => {
   const notes = useAtomValue(atom);
 
   return Result.match(notes, {
-    onInitial: () => <Text>Loading...</Text>,
+    onInitial: () => <LoadingView />,
     onSuccess: (success) => (
       <FlatList
         data={success.value}
@@ -43,9 +40,17 @@ export const NoteList = ({ onPress, state }: NoteListProps) => {
         contentContainerStyle={{ flexGrow: 1 }}
       />
     ),
-    onFailure: (failure) => (
-      <Text>Error loading notes: {failure.cause.toString()}</Text>
-    ),
+    onFailure: (failure) => {
+      return (
+        <Host matchContents style={{ flex: 1 }}>
+          <ContentUnavailableView
+            title="Oops!"
+            description="Something went wrong while loading your notes."
+            systemImage="exclamationmark.triangle"
+          />
+        </Host>
+      );
+    },
   });
 };
 

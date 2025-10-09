@@ -1,6 +1,5 @@
 import { Result } from "@effect-atom/atom-react";
-import { Console, Effect, Option, Schema, SubscriptionRef } from "effect";
-import { Note } from "../note";
+import { Console, Effect, Option, SubscriptionRef } from "effect";
 import { NoteService } from "../note-service";
 import { NotesState } from "../notes-state";
 import { DisplayNotesContext } from "./context";
@@ -15,9 +14,9 @@ export const DisplayNotesModule = Effect.gen(function* () {
 
   yield* Effect.forkDaemon(
     Effect.gen(function* () {
-      const notes = yield* getNotes.pipe(Effect.tapError(Console.log));
+      const notes = yield* getNotes.pipe(Effect.exit);
 
-      yield* SubscriptionRef.set(notesState, Result.success(notes));
+      yield* SubscriptionRef.set(notesState, Result.fromExit(notes));
     })
   );
 
