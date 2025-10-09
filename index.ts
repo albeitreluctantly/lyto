@@ -1,2 +1,2 @@
 import "expo-router/entry";
-import "./core/styles"; // <-- file that initializes Unistyles
+import "./core/themeSetup"; // <-- file that initializes Unistyles
