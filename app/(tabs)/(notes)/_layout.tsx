@@ -1,10 +1,10 @@
-import { Effect, Fiber } from "effect";
-import { Stack } from "expo-router";
-import React, { useEffect, useMemo } from "react";
-import { useUnistyles } from "react-native-unistyles";
-import { AppRuntimeClient } from "@core/runtime";
+import { useModule } from "@core/runtime";
 import { DisplayNotesContext } from "@features/notes/display-notes/context";
 import { NotesModule } from "@features/notes/module";
+import { Effect } from "effect";
+import { Stack } from "expo-router";
+import React from "react";
+import { useUnistyles } from "react-native-unistyles";
 
 export const NotesContext = React.createContext<
   Promise<Effect.Effect.Success<typeof NotesModule>>
@@ -13,31 +13,21 @@ export const NotesContext = React.createContext<
 export default function NotesLayout() {
   const { theme } = useUnistyles();
 
-  const module = useMemo(
-    () =>
-      AppRuntimeClient.runFork(
-        NotesModule.pipe(
-          Effect.provideService(
-            DisplayNotesContext,
-            DisplayNotesContext.of({
-              onNotePress: (note) => {
-                console.log("Note pressed:", note);
-              },
-            })
-          )
-        )
-      ),
-    []
-  );
-
-  useEffect(
-    () => () =>
-      void Effect.runPromise(Fiber.interrupt(module).pipe(Effect.asVoid)),
-    [module]
+  const module = useModule(
+    NotesModule.pipe(
+      Effect.provideService(
+        DisplayNotesContext,
+        DisplayNotesContext.of({
+          onNotePress: (note) => {
+            console.log("Note pressed:", note);
+          },
+        })
+      )
+    )
   );
 
   return (
-    <NotesContext.Provider value={Effect.runPromise(module)}>
+    <NotesContext.Provider value={module}>
       <Stack
         screenOptions={{
           contentStyle: { backgroundColor: theme.colors.surface.background },
