@@ -19,8 +19,8 @@ export class CreateDraftNote extends Effect.Service<CreateDraftNote>()(
           id: uuid,
           title: " ",
           content: " ",
-          createdAt: date.pipe(DateTime.toDate),
-          updatedAt: date.pipe(DateTime.toDate),
+          createdAt: date,
+          updatedAt: date,
           isDraft: true,
         });
 
@@ -32,5 +32,6 @@ export class CreateDraftNote extends Effect.Service<CreateDraftNote>()(
         return draft.id;
       });
     }),
+    dependencies: [NotesState.Default, Crypto.Default],
   }
 ) {}

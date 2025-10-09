@@ -2,15 +2,15 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Effect } from "effect";
 import { Pressable } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import { AddNoteContext } from "./context";
+import { NewNoteContext } from "./context";
 import { CreateDraftNote } from "./create-draft-note";
 
-export const AddNoteButton = Effect.gen(function* () {
-  const context = yield* AddNoteContext;
+export const NewNoteButton = Effect.gen(function* () {
+  const context = yield* NewNoteContext;
 
   const createDraftNote = yield* CreateDraftNote;
 
-  return function AddNoteButton() {
+  return function NewNoteButton() {
     return (
       <Pressable
         onPress={() =>

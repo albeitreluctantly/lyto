@@ -50,7 +50,7 @@ const Screen = () => {
           padding: 16,
         }}
       >
-        <addNote.AddNoteButton />
+        <addNote.NewNoteButton />
       </AppView>
     </>
   );

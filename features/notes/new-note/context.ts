@@ -1,7 +1,7 @@
 import { Context } from "effect";
 import { Note } from "../note";
 
-export class AddNoteContext extends Context.Tag("AddNoteContext")<
-  AddNoteContext,
+export class NewNoteContext extends Context.Tag("NewNoteContext")<
+  NewNoteContext,
   { readonly pressHandler: (noteId: Note["id"]) => void }
 >() {}

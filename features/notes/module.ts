@@ -1,5 +1,5 @@
 import { Effect, Layer } from "effect";
-import { AddNoteModule, AddNoteContext } from "./new-note-button";
+import { NewNoteModule, NewNoteContext } from "./new-note";
 import { DisplayNotesModule } from "./display-notes/module";
 import { EditNoteModule } from "./edit-note/module";
 import { NoteService } from "./note-service";
@@ -20,10 +20,10 @@ export const NotesModule = Effect.gen(function* () {
   const modules = yield* Effect.all(
     {
       displayNotes: DisplayNotesModule,
-      addNote: AddNoteModule.pipe(
+      addNote: NewNoteModule.pipe(
         Effect.provideService(
-          AddNoteContext,
-          AddNoteContext.of({
+          NewNoteContext,
+          NewNoteContext.of({
             pressHandler: editNote.openEditor,
           })
         )
