@@ -4,6 +4,7 @@ import { StyleSheet } from "react-native-unistyles";
 interface Props extends ViewProps {
   expanded?: boolean;
   safeArea?: boolean | "top" | "bottom";
+  elevated?: boolean;
 }
 
 export const AppView = (props: Props) => {
@@ -11,7 +12,7 @@ export const AppView = (props: Props) => {
     <View
       {...props}
       style={[
-        styles.container,
+        styles.container(props.elevated),
         styles.flex(props.expanded),
         styles.safeArea(props.safeArea),
         props.style,
@@ -21,9 +22,11 @@ export const AppView = (props: Props) => {
 };
 
 const styles = StyleSheet.create((theme, rt) => ({
-  container: {
-    backgroundColor: theme.colors.surface.background,
-  },
+  container: (elevated) => ({
+    backgroundColor: elevated
+      ? theme.colors.surface.elevated
+      : theme.colors.surface.backdrop,
+  }),
   flex: (expanded) => ({
     flex: expanded ? 1 : undefined,
   }),

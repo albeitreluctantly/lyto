@@ -30,10 +30,10 @@ export default function NotesLayout() {
     <NotesContext.Provider value={module}>
       <Stack
         screenOptions={{
-          contentStyle: { backgroundColor: theme.colors.surface.background },
+          contentStyle: { backgroundColor: theme.colors.surface.backdrop },
           title: " ",
           headerStyle: {
-            backgroundColor: theme.colors.surface.background,
+            backgroundColor: theme.colors.surface.backdrop,
           },
           headerTintColor: theme.colors.surface.accent,
           headerTitleStyle: {

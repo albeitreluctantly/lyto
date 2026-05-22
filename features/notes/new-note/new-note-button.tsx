@@ -1,9 +1,10 @@
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { Effect } from "effect";
+import FoundationIcons from "@expo/vector-icons/Foundation";
+import { Duration, Effect } from "effect";
 import { Pressable } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { NewNoteContext } from "./context";
 import { CreateDraftNote } from "./create-draft-note";
+import { SymbolView } from "expo-symbols";
 
 export const NewNoteButton = Effect.gen(function* () {
   const context = yield* NewNoteContext;
@@ -20,7 +21,7 @@ export const NewNoteButton = Effect.gen(function* () {
         }
         style={styles.button}
       >
-        <MaterialIcons name="add" size={24} style={styles.icon} />
+        <SymbolView name="plus" size={20} tintColor="white" />
       </Pressable>
     );
   };
@@ -36,6 +37,6 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
   },
   icon: {
-    color: theme.colors.surface.background,
+    color: theme.colors.surface.backdrop,
   },
 }));

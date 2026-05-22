@@ -74,3 +74,5 @@ export const runTestPrompt = Effect.gen(function* () {
 
   yield* Console.log("AI response:", response);
 });
+
+Effect.runPromise(runTestPrompt.pipe(Effect.provide(AppleFoundation)));

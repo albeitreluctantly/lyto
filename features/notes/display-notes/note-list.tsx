@@ -8,13 +8,15 @@ import { Note } from "../note";
 import type { NotesState } from "../notes-state";
 import { NoteCard } from "./components/note-card";
 import { LoadingView } from "core/components/loading-view";
+import Animated, { LinearTransition } from "react-native-reanimated";
 
 interface NoteListProps {
   state: Effect.Success<typeof NotesState>;
   onPress?: (note: Note) => void;
+  onDelete?: (noteId: Note["id"]) => void;
 }
 
-export const NoteList = ({ onPress, state }: NoteListProps) => {
+export const NoteList = ({ onPress, onDelete, state }: NoteListProps) => {
   const atom = useMemo(() => Atom.subscriptionRef(state), [state]);
 
   const notes = useAtomValue(atom);
@@ -22,9 +24,12 @@ export const NoteList = ({ onPress, state }: NoteListProps) => {
   return Result.match(notes, {
     onInitial: () => <LoadingView />,
     onSuccess: (success) => (
-      <FlatList
+      <Animated.FlatList
+        itemLayoutAnimation={LinearTransition}
         data={success.value}
-        renderItem={({ item }) => <NoteCard note={item} onPress={onPress} />}
+        renderItem={({ item }) => (
+          <NoteCard note={item} onPress={onPress} onDelete={onDelete} />
+        )}
         keyExtractor={keyExtractor}
         ListEmptyComponent={
           <Host matchContents style={{ flex: 1 }}>
@@ -36,7 +41,7 @@ export const NoteList = ({ onPress, state }: NoteListProps) => {
           </Host>
         }
         ItemSeparatorComponent={Divider}
-        style={{ flex: 1 }}
+        style={{ flex: 1, paddingHorizontal: 16, paddingTop: 16 }}
         contentContainerStyle={{ flexGrow: 1 }}
       />
     ),

@@ -1,10 +1,12 @@
+import { PlatformColor } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 const lightTheme = {
   colors: {
     surface: {
-      background: "#FCFAF8",
+      backdrop: PlatformColor("secondarySystemBackground"),
       accent: "#F5C518", // 007AFF
+      elevated: PlatformColor("systemBackground"),
     },
     text: {
       primary: "#000",
@@ -19,8 +21,9 @@ const lightTheme = {
 const darkTheme = {
   colors: {
     surface: {
-      background: "#000",
+      backdrop: PlatformColor("systemBackground"),
       accent: "#F5C518", // 007AFF
+      elevated: PlatformColor("secondarySystemBackground"),
     },
     text: {
       primary: "#FFF",

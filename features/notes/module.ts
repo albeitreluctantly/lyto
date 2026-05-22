@@ -28,7 +28,7 @@ export const NotesModule = Effect.gen(function* () {
           })
         )
       ),
-      editNote: EditNoteModule,
+      editNote: Effect.succeed(editNote),
     },
     {
       concurrency: "unbounded",

@@ -26,30 +26,33 @@ export class NoteService extends Effect.Service<NoteService>()("NoteService", {
           result
         );
       }),
-      addNote: (note: Note) =>
-        Effect.gen(function* () {
-          yield* db.execute(
-            "INSERT INTO notes (id, title, content, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?)",
-            [
-              note.id,
-              note.title,
-              note.content,
-              note.createdAt.epochMillis,
-              note.updatedAt.epochMillis,
-            ]
-          );
-          return note;
-        }),
-      updateNote: (note: Note) =>
-        Effect.gen(function* () {
-          yield* db.execute(
-            "UPDATE notes SET title = ?, content = ?, updatedAt = ? WHERE id = ?",
-            [note.title, note.content, note.updatedAt.epochMillis, note.id]
-          );
-          return note;
-        }),
-      deleteNote: (id: Note["id"]) =>
-        db.execute("DELETE FROM notes WHERE id = ?", [id]).pipe(Effect.asVoid),
+      addNote: Effect.fn(function* (note: Note) {
+        yield* db.execute(
+          "INSERT INTO notes (id, title, content, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?)",
+          [
+            note.id,
+            note.title,
+            note.content,
+            note.createdAt.epochMillis,
+            note.updatedAt.epochMillis,
+          ]
+        );
+        return note;
+      }),
+      updateNote: Effect.fn(function* (note: Note) {
+        yield* db.execute(
+          "UPDATE notes SET title = ?, content = ?, updatedAt = ? WHERE id = ?",
+          [note.title, note.content, note.updatedAt.epochMillis, note.id]
+        );
+        return note;
+      }),
+      deleteNote: Effect.fn(function* (id: Note["id"]) {
+        yield* db.execute("DELETE FROM notes WHERE id = ?", [id]);
+        return id;
+      }),
+      clearNotes: Effect.fn(function* () {
+        yield* db.execute("DELETE FROM notes");
+      }),
     };
   }),
 }) {}

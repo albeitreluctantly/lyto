@@ -11,6 +11,7 @@ export class DeleteNote extends Effect.Service<DeleteNote>()("DeleteNote", {
     const { deleteNote } = yield* NoteService;
 
     return Effect.fn(function* (noteId: Note["id"]) {
+      yield* Effect.log(`Deleting note ${noteId}`);
       yield* deleteNote(noteId);
       yield* SubscriptionRef.update(
         notesState,
